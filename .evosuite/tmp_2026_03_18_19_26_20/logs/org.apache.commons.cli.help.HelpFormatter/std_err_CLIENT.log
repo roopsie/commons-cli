@@ -1,0 +1,5 @@
+[MASTER] 20:09:57.994 [pool-2-thread-1] ERROR TestCluster - Failed to check cache for java.util.function.Function<T, R> : Type points to itself
+[MASTER] 20:09:58.661 [pool-2-thread-1] ERROR TestCluster - Failed to check cache for java.util.function.Predicate<T> : Type points to itself
+[MASTER] 20:10:00.916 [pool-2-thread-1] ERROR TestCluster - Failed to check cache for java.util.function.UnaryOperator<T> : Type points to itself
+[MASTER] 20:10:01.556 [pool-2-thread-1] ERROR TestCluster - Failed to check cache for java.util.function.BiFunction<T, U, R> : Type points to itself
+[MASTER] 20:10:11.019 [pool-2-thread-1] ERROR TestCluster - Failed to check cache for java.util.List<E> : Type points to itself

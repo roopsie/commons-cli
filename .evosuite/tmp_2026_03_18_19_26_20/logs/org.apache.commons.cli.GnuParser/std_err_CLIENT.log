@@ -1,0 +1,4 @@
+[MASTER] 19:58:01.874 [pool-2-thread-1] ERROR TestCluster - Failed to check cache for java.util.function.BiFunction<T, U, R> : Type points to itself
+[MASTER] 19:58:03.440 [pool-2-thread-1] ERROR TestCluster - Failed to check cache for java.util.function.Function<T, R> : Type points to itself
+[MASTER] 19:58:09.319 [pool-2-thread-1] ERROR TestCluster - Failed to check cache for java.util.Enumeration<E> : Type points to itself
+[MASTER] 19:59:16.627 [pool-2-thread-1] ERROR JUnitAnalyzer - Ran out of time while checking tests

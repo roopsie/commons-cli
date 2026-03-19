@@ -83,8 +83,27 @@
       <version>${commons.mockito.version}</version>
       <scope>test</scope>
     </dependency>
+    <!-- added JUnit-->
+    <dependency>
+    <groupId>junit</groupId>
+    <artifactId>junit</artifactId>
+    <version>4.13.2</version>
+    <scope>test</scope>
+</dependency>
+
+<!-- EvoSuite runtime -->
+<dependency>
+    <groupId>org.evosuite</groupId>
+    <artifactId>evosuite-standalone-runtime</artifactId>
+    <version>${evosuite.version}</version>
+    <scope>test</scope>
+</dependency>
+
   </dependencies>
   <properties>
+  <!-- add EvoSuite(SBST)-->
+  <evosuite.version>1.0.6</evosuite.version>
+
     <!-- project.build.outputTimestamp is managed by Maven plugins, see https://maven.apache.org/guides/mini/guide-reproducible-builds.html -->
     <project.build.outputTimestamp>2025-11-12T21:37:53Z</project.build.outputTimestamp>
     <maven.compiler.source>1.8</maven.compiler.source>
@@ -112,6 +131,17 @@
     <commons.jacoco.lineRatio>0.98</commons.jacoco.lineRatio>
     <commons.jacoco.complexityRatio>0.94</commons.jacoco.complexityRatio>
   </properties>
+  
+  <!-- Add EvoSuite plugin repository -->
+<pluginRepositories>
+    <pluginRepository>
+        <id>EvoSuite</id>
+        <name>EvoSuite Repository</name>
+        <url>http://www.evosuite.org/m2</url>
+    </pluginRepository>
+</pluginRepositories>
+
+  
   <build>
     <defaultGoal>clean verify apache-rat:check japicmp:cmp checkstyle:check spotbugs:check pmd:check javadoc:javadoc</defaultGoal>
     <pluginManagement>
@@ -119,19 +149,96 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-checkstyle-plugin</artifactId>
-          <configuration>
+        <!--   <configuration>
             <configLocation>${basedir}/src/conf/checkstyle.xml</configLocation>
             <suppressionsLocation>${basedir}/src/conf/checkstyle-suppressions.xml</suppressionsLocation>
             <enableRulesSummary>false</enableRulesSummary>
             <includeTestSourceDirectory>true</includeTestSourceDirectory>
-          </configuration>
-        </plugin>      
+          </configuration> -->
+        </plugin> 
+        <plugin>
+        <!--added JaCoCo (Coverage)-->
+    <groupId>org.jacoco</groupId>
+    <artifactId>jacoco-maven-plugin</artifactId>
+    <version>0.8.7</version>
+    <executions>
+        <execution>
+            <goals>
+                <goal>prepare-agent</goal>
+            </goals>
+        </execution>
+        <execution>
+            <id>report</id>
+            <phase>test</phase>
+            <goals>
+                <goal>report</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+<!-- added PIT (Mutation Testing-->
+     <plugin>
+    <groupId>org.pitest</groupId>
+    <artifactId>pitest-maven</artifactId>
+    <version>1.14.0</version>
+    <configuration>
+        <targetClasses>
+            <param>org.apache.commons.cli.*</param>
+        </targetClasses>
+        <targetTests>
+            <param>org.apache.commons.cli.*</param>
+        </targetTests>
+        
+        <!-- EXCLUDE EVOSUITE TESTS -->
+<excludedTestClasses>
+    <param>org.apache.commons.cli.*ESTest*</param>
+    <param>org.apache.commons.cli.*ESTest_scaffolding*</param>
+</excludedTestClasses>
+
+
+
+    </configuration> 
+    <dependencies>
+        <dependency>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-junit5-plugin</artifactId>
+            <version>1.2.2</version>
+        </dependency>
+    </dependencies>
+</plugin>
+<!-- add evosuite (sbst)-->
+<plugin>
+    <groupId>org.evosuite.plugins</groupId>
+    <artifactId>evosuite-maven-plugin</artifactId>
+    <version>${evosuite.version}</version>
+    <executions>
+        <execution>
+            <goals><goal>prepare</goal></goals>
+            <phase>process-test-classes</phase>
+        </execution>
+    </executions>
+</plugin>
+
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>2.22.2</version>
+    <configuration>
+        <properties>
+            <property>
+                <name>listener</name>
+                <value>org.evosuite.runtime.InitializingListener</value>
+            </property>
+        </properties>
+    </configuration>   
+</plugin>
+
       <plugin>
         <groupId>com.github.spotbugs</groupId>
         <artifactId>spotbugs-maven-plugin</artifactId>
-        <configuration>
+   <!--      <configuration>
           <excludeFilterFile>${basedir}/src/conf/spotbugs-exclude-filter.xml</excludeFilterFile>
-        </configuration>
+        </configuration>  -->
       </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
